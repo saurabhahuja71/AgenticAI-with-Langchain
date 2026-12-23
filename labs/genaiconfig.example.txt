@@ -1,0 +1,14 @@
+{
+  "base_url": "https://inference.generativeai.<region>.oci.oraclecloud.com/20231130/actions/v1",
+  "genai_api_key": "sk-your-key-here",
+  "project_ocid": "ocid1.generativeaiproject.oc1.<region>.your-project",
+  "chat_model": "openai.gpt-oss-120b",
+  "meta_model": "meta.llama-3.3-70b-instruct",
+  "compartment_ocid": "ocid1.compartment.oc1..your-compartment",
+  "embedding_model": "cohere.embed-v4.0",
+  "oci_endpoint": "https://inference.generativeai.<region>.oci.oraclecloud.com",
+  "oci_profile": "DEFAULT",
+  "vector_store_id": "",
+  "langchain_key": "",
+  "langchain_endpoint": "https://api.smith.langchain.com"
+}

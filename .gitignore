@@ -1,0 +1,19 @@
+# Local credentials and machine notes. Never commit these.
+labs/genaiconfig.txt
+labs.txt
+CONTINUITY.md
+labs/init-ailabs.sh
+labs/Lab 0 Setting up the Environment for Training.pdf
+
+# Generated or local runtime files
+.DS_Store
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+*.db
+nohup.out
+.venv/
+venv/
+
+# Portable duplicates of the lab folders
+labs/*.zip

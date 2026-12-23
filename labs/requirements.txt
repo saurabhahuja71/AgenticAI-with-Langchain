@@ -1,0 +1,39 @@
+# Enterprise Agentic AI with LangChain — lab requirements
+# Installed once by setup-course.sh (Lab 0) into the Python that the Jupyter kernel uses.
+# Models: OCI Generative AI through the OpenAI-compatible endpoint (API key in genaiconfig.txt).
+#
+# Lean on purpose: only what this course's labs import; wheels only, Python 3.11-3.13 (LangChain 1.x needs 3.11+).
+# Agent frameworks: LangChain 1.x (create_agent + middleware), LangGraph 1.x (state, checkpointers, stores)
+# and Oracle WayFlow (wayflowcore). All of them reach OCI through the same API key and endpoint.
+
+# --- Core: model access, structured data, Jupyter --------------------------------- (all labs)
+openai>=1.99,<3
+pydantic>=2.9,<3
+ipykernel>=6.29
+nest_asyncio>=1.6
+markdown>=3.5                      # labui.py renders Markdown cards
+httpx>=0.27                        # SwiftShip carrier REST API client
+tiktoken>=0.7                      # Lab 2: token counting (o200k_base)
+
+# --- Agent frameworks ----------------------------------------------------------- (Labs 6-8)
+langchain>=1.2,<2                  # create_agent, middleware (retry, fallback, limits, summarization, HITL)
+langchain-core>=1.2,<2
+langchain-openai>=1.1,<2           # ChatOpenAI on the OCI OpenAI-compatible endpoint
+langgraph>=1.0,<2                  # checkpointers, stores, interrupts
+langgraph-checkpoint-sqlite>=3.0,<4   # Lab 7: persistent short-term memory
+wayflowcore>=26.1                  # Oracle WayFlow: Agent, Flow, ServerTool
+
+# --- Local embedding and reranking models --------------------------------------- (Labs 2, 5, 7)
+sentence-transformers>=3.0         # all-MiniLM-L6-v2 embeddings, ms-marco cross-encoder reranker
+langchain-huggingface>=1.0,<2      # LangChain wrapper for the local embedding model
+
+# --- Retrieval (RAG) and text-to-SQL ---------------------------------------------- (Labs 5-7)
+langchain-community>=0.4           # DirectoryLoader/TextLoader, FAISS vector store wrapper
+langchain-text-splitters>=1.0      # MarkdownHeaderTextSplitter, RecursiveCharacterTextSplitter
+faiss-cpu>=1.8                     # in-memory vector index
+
+# --- Chatbot UI ------------------------------------------------------------------- (Lab 8)
+streamlit>=1.40                    # care-agent as a web chatbot (care_app.py)
+
+# --- Charts ---------------------------------------------------------------------- (Labs 2, 8)
+matplotlib>=3.8
