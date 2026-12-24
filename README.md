@@ -1,14 +1,14 @@
 # Enterprise Agentic AI with LangChain
 
-A two-day workshop for people who can already write Python and want to learn how an AI agent is built, from a plain language model up to a ReAct loop you can read and control.
+A two-day workshop for people who can already write Python and want to learn how an AI agent is built, from a plain language model up to a customer-care agent with tools, memory, and controls you can review.
 
-Duration: 16 hours, 2 days. The lessons in this repository teach the basics. The notebooks are the practice.
+Duration: 16 hours, 2 days. The lessons in this repository are the course. The notebooks are the practice.
 
 This is not the [RAG in Action](https://github.com/saurabhahuja71/RAG-in-Action) workshop and not the [MCP Masterclass](https://github.com/saurabhahuja71/MCP-Masterclass-Standardizing-Enterprise-AI-Ecosystem). Those courses go deep on retrieval and on the Model Context Protocol. This one teaches agents: when to use one, how a loop decides the next step, and how to keep that loop inside limits.
 
 ## Who this is for
 
-You should be comfortable with Python, JSON, and the idea of calling an HTTP API. You do not need prior experience with LangChain, LangGraph, or agent frameworks. Day 1 builds the agent by hand so the framework on Day 2 has something to compare with.
+You should be comfortable with Python, JSON, and the idea of calling an HTTP API. You do not need prior experience with LangChain, LangGraph, or agent frameworks. Day 1 builds the agent by hand so the frameworks on Day 2 have something to compare with.
 
 ## What you will be able to do
 
@@ -16,7 +16,11 @@ You should be comfortable with Python, JSON, and the idea of calling an HTTP API
 - Count tokens, set temperature and top-p, and see why an agent fills a context window faster than a chat.
 - Write prompts in layers, measure them, and force a structured answer.
 - Build a ReAct loop: the model writes a thought and an action, your code runs the tool, and the observation goes back to the model.
-- Stop a loop that retries forever, and answer something useful when a tool is down.
+- Define tools as contracts, measure which one the model selects, and add retrieval plus a guarded SQL tool.
+- Rebuild that agent with LangChain and with Oracle WayFlow, and read the loop as a graph.
+- Keep one conversation in a thread, and store only the facts you mean to remember across conversations.
+- Bound the agent with retries, a fallback model, a circuit breaker, role-based tools, and a human approval before a refund.
+- Serve the result as a small Streamlit chat and walk an architecture review with evidence from the lab.
 
 ## The story every lab uses
 
@@ -43,9 +47,12 @@ The model does not know any of that until your code shows it. "Today" inside the
 | 1 | [Models, tokens, and inference](docs/basics.md#2-models-tokens-and-inference-controls) | [Lab 2](labs/lab_2/Lab%202%20Explore%20Models%20and%20Inference%20Controls.ipynb) |
 | 1 | [Prompts you can test](docs/basics.md#3-prompts-you-can-test) | [Lab 3](labs/lab_3/Lab%203%20Design%20and%20Test%20Agent%20Prompts.ipynb) |
 | 1 | [A ReAct agent by hand](docs/basics.md#4-a-react-agent-by-hand) | [Lab 4](labs/lab_4/Lab%204%20Build%20a%20ReAct-Based%20Intelligent%20Agent.ipynb) |
-| 2 | Tools, LangChain, memory, reliability | See [what Day 2 adds](docs/learning-path.md#day-2--tools-frameworks-memory-and-reliability). Lab notebooks 5–8 are not in this snapshot. |
+| 2 | [Tools the model can call](docs/basics.md#5-tools-the-model-can-call) | [Lab 5](labs/lab_5/Lab%205%20Build%20a%20Multi-Tool%20Intelligent%20Agent.ipynb) |
+| 2 | [Frameworks that package the loop](docs/basics.md#6-frameworks-that-package-the-loop) | [Lab 6](labs/lab_6/Lab%206%20Build%20Your%20First%20Agent%20with%20LangChain%20or%20Wayflow.ipynb) |
+| 2 | [Memory](docs/basics.md#7-memory) | [Lab 7](labs/lab_7/Lab%207%20Build%20a%20Stateful%20Customer%20Support%20Agent.ipynb) |
+| 2 | [Reliability you can show a review board](docs/basics.md#8-reliability-you-can-show-a-review-board) | [Lab 8](labs/lab_8/Lab%208%20Build%20and%20Demonstrate%20a%20Reliable%20Intelligent%20Agent.ipynb) |
 
-Session decks for Day 1 are the `Session 1` through `Session 4` PDFs in the repository root. The course outline is [Enterprise Agentic AI with LangChain.pdf](Enterprise%20Agentic%20AI%20with%20LangChain.pdf).
+Session decks are the `Session 1` through `Session 8` PDFs in the repository root. The course outline is [Enterprise Agentic AI with LangChain.pdf](Enterprise%20Agentic%20AI%20with%20LangChain.pdf).
 
 ## Repository layout
 
@@ -55,11 +62,11 @@ Session decks for Day 1 are the `Session 1` through `Session 4` PDFs in the repo
 ├── docs/
 │   ├── learning-path.md       # sequence, outcomes, checkpoints
 │   ├── environment-setup.md   # Python, packages, model key
-│   └── basics.md              # the Day 1 lesson
+│   └── basics.md              # the lesson for both days
 ├── Enterprise Agentic AI with LangChain.pdf
-├── Session 1 ... Session 4    # Day 1 decks
+├── Session 1 ... Session 8    # lecture decks
 └── labs/
-    ├── lab_1/ ... lab_4/      # notebooks and the Acme sample data
+    ├── lab_1/ ... lab_8/      # notebooks and the Acme sample data
     ├── GenAIProperties.py     # reads the model settings
     ├── labui.py               # tables and notes inside the notebooks
     ├── requirements.txt

@@ -2,7 +2,7 @@
 
 The notebooks call a chat model through an OpenAI-compatible endpoint. In the workshop that endpoint is OCI Generative AI. Any endpoint that accepts the same chat-completions call works, as long as `labs/genaiconfig.txt` points at it.
 
-You need Python 3.11, 3.12, or 3.13. LangChain 1.x does not support older Python. Day 1 of this snapshot only needs the OpenAI client, `httpx`, and Jupyter. The Day 2 libraries are listed in `labs/requirements.txt` for the full workshop.
+You need Python 3.11, 3.12, or 3.13. LangChain 1.x does not support older Python. `labs/requirements.txt` is the full install: the OpenAI client for every lab, plus LangChain, LangGraph, WayFlow, FAISS, a local embedding model, and Streamlit for Day 2.
 
 ## 1. Create a virtual environment
 
@@ -16,7 +16,7 @@ python -m pip install -r labs/requirements.txt
 python -m pip install jupyterlab
 ```
 
-The first install downloads local embedding and reranker models later, when you run `labs/setup-course.sh` or import them. That step needs a network connection once.
+The first install downloads local embedding and reranker models later, when you run `labs/setup-course.sh` or when Lab 2 or Lab 5 imports them. That step needs a network connection once.
 
 ## 2. Add your model key
 
@@ -28,8 +28,9 @@ Edit `labs/genaiconfig.txt`:
 
 - `base_url` is the OpenAI-compatible root, without a trailing slash. The client calls `{base_url}/chat/completions`.
 - `genai_api_key` is the secret key. On OCI it starts with `sk-`. An OCID is not the key.
-- `chat_model` is the model id your key is allowed to call.
-- Leave `langchain_key` and `vector_store_id` empty until a later lab needs them.
+- `chat_model` is the model id your key is allowed to call. It needs tool calling from Lab 5 onward.
+- `meta_model` is the fallback chat model in Lab 8. Set it to a second model your key can call.
+- Leave `langchain_key` and `vector_store_id` empty unless you turn on LangSmith tracing. The labs do not require them.
 
 `labs/genaiconfig.txt` is listed in `.gitignore`. Do not commit it.
 
@@ -58,8 +59,14 @@ bash setup-course.sh
 2. `labs/lab_2/Lab 2 Explore Models and Inference Controls.ipynb`
 3. `labs/lab_3/Lab 3 Design and Test Agent Prompts.ipynb`
 4. `labs/lab_4/Lab 4 Build a ReAct-Based Intelligent Agent.ipynb`
+5. `labs/lab_5/Lab 5 Build a Multi-Tool Intelligent Agent.ipynb`
+6. `labs/lab_6/Lab 6 Build Your First Agent with LangChain or Wayflow.ipynb`
+7. `labs/lab_7/Lab 7 Build a Stateful Customer Support Agent.ipynb`
+8. `labs/lab_8/Lab 8 Build and Demonstrate a Reliable Intelligent Agent.ipynb`
 
-Run the Part 1 setup cell before later parts. Lab 4 starts a small local carrier API. If the port is already in use, run `stop_carrier_api()` or restart the kernel.
+Run the Part 1 setup cell before later parts. Labs 4 and 5 start a small local carrier API. If the port is already in use, run `stop_carrier_api()` or restart the kernel.
+
+Lab 8 writes `care_app.py` in the notebook's working directory when you run the Streamlit section. That file is generated. It is listed in `.gitignore`.
 
 ## If a call is rejected
 

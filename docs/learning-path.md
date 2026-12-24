@@ -80,38 +80,92 @@ Deck: [Session 4 Building AI Agents with ReAct.pdf](../Session%204%20Building%20
 
 ## Day 2 — tools, frameworks, memory, and reliability
 
-Day 2 assumes the Day 1 loop. The course outline covers four more sessions. The notebooks for Labs 5–8 are not in this repository snapshot. The ideas are listed here so you know what the basics are preparing you for. `labs/requirements.txt` already names the libraries those labs import.
+Day 2 starts from the loop you wrote in Lab 4. The same Acme orders, policies, and SwiftShip API are still the source of truth.
 
 ### Session 5. Equipping agents with tools
 
-Function calling returns a structured tool call instead of text you have to parse. You add search, a calculator, business functions, a retrieval tool (loaders, splitters, embeddings, a vector store), and a text-to-SQL tool with safety checks.
+**Learn:** Function calling returns structured tool calls. You validate them, run the function, and send the result back as a tool message. Descriptions decide which tool the model picks. Search, a sandboxed calculator, business functions, and external APIs are four different contracts. Retrieval and text-to-SQL are tools too, and SQL runs only behind controls in code.
 
-Lab 5 in the full workshop: Build a Multi-Tool Intelligent Agent.
+**Practice:** [Lab 5 — Build a Multi-Tool Intelligent Agent](../labs/lab_5/Lab%205%20Build%20a%20Multi-Tool%20Intelligent%20Agent.ipynb) (about 55 minutes)
+
+| Part | You do |
+| --- | --- |
+| 1 | Start the tool box and the slow SwiftShip API. |
+| 2 | Define one tool by hand, then generate schemas from type hints. |
+| 3 | Build hybrid search, a safe calculator, business functions, and a validating invoker. |
+| 4 | Score tool selection. Replace the descriptions with "Gets data." and score it again. |
+| 5 | Compose tools in `MultiToolAgent` and time independent calls run in parallel. |
+| 6 | Index the owner's guides and add `run_sql` behind a read-only connection, an authorizer, masked columns, and limits. |
+
+**Checkpoint:** You can point at a tool definition and say what the model is allowed to ask for, what your code will refuse, and which description would make the model pick the wrong tool.
+
+Deck: [Session 5 Equipping Agents with Tools.pdf](../Session%205%20Equipping%20Agents%20with%20Tools.pdf)
 
 ### Session 6. Agent frameworks: LangChain and Oracle WayFlow
 
-You rebuild the same agent with LangChain `create_agent`, with a LangGraph built from state, nodes, and edges, and with Oracle WayFlow. RAG becomes a chain with a retriever and cited sources. The loop you wrote in Lab 4 is the thing these frameworks package.
+**Learn:** A framework gives you messages, tools, a runnable interface, and the loop. It does not decide which steps must stay deterministic. LangChain `create_agent` is a LangGraph. WayFlow gives you an Agent and a Flow you can export as Agent Spec. A RAG chain is a retriever, a prompt, a model, and the sources.
 
-Lab 6 in the full workshop: Build Your First Agent with LangChain or WayFlow.
+**Practice:** [Lab 6 — Build Your First Agent with LangChain or WayFlow](../labs/lab_6/Lab%206%20Build%20Your%20First%20Agent%20with%20LangChain%20or%20Wayflow.ipynb) (about 55 minutes)
+
+| Part | You do |
+| --- | --- |
+| 1 | Point a LangChain chat model and a WayFlow model at the same endpoint. |
+| 2 | Build messages, a prompt, an LCEL chain, structured output, and a RAG chain that returns sources. |
+| 3 | Wrap `acme_tools` and run care-agent with `create_agent`. Read the run as a graph. |
+| 4 | Build a WayFlow Agent and a triage Flow. Export the flow as Agent Spec. |
+| 5 | Compare the abstractions and package `make_care_agent()` for either framework. |
+| 6 | Build a LangGraph yourself: state, reducers, the tool loop, and a parallel branch. |
+
+**Checkpoint:** Given a new requirement, you can say whether it should be a chain, an agent, a flow, a graph, or plain code, and you can show where `create_agent` loops.
+
+Deck: [Session 6 Agent Frameworks - LangChain and Oracle Wayflow.pdf](../Session%206%20Agent%20Frameworks%20-%20LangChain%20and%20Oracle%20Wayflow.pdf)
 
 ### Session 7. Agent memory and stateful intelligence
 
-A stateless agent forgets the customer on the next turn. Short-term memory is the conversation. Long-term memory is what you deliberately store and retrieve later. Conversational RAG is judged with the RAG triad: the question, the retrieved context, and the answer.
+**Learn:** The model forgets Priya on the next turn unless you put the thread back in the prompt. Short-term memory is a checkpointer keyed by thread. Long-term memory is a store you write on purpose: semantic facts and episodic case summaries. Trimming and summarisation keep the call inside the context window. Conversational RAG condenses a follow-up before it searches, and the RAG triad scores context, grounding, and the answer separately.
 
-Lab 7 in the full workshop: Build a Stateful Customer Support Agent.
+**Practice:** [Lab 7 — Build a Stateful Customer Support Agent](../labs/lab_7/Lab%207%20Build%20a%20Stateful%20Customer%20Support%20Agent.ipynb) (about 55 minutes)
+
+| Part | You do |
+| --- | --- |
+| 1 | Run care-agent with no memory and watch the second turn fail. |
+| 2 | Add a checkpointer, separate two customers by thread, and reopen the thread from SQLite. |
+| 3 | Measure token growth. Trim what the model sees, then summarise the prefix. |
+| 4 | Store semantic facts and an episodic case summary. Recall them on a later conversation. |
+| 5 | Redact PII before it is stored, isolate namespaces, and delete a customer on request. |
+| 6 | Build a condense → retrieve → answer-or-abstain graph and score it with the RAG triad. |
+
+**Checkpoint:** You can say where this conversation lives, where a fact from last month lives, and what happens to a card number that Priya types into the chat.
+
+Deck: [Session 7 Agent Memory and Stateful Intelligence.pdf](../Session%207%20Agent%20Memory%20and%20Stateful%20Intelligence.pdf)
 
 ### Session 8. Agent reliability and architecture patterns
 
-You name failure modes, add retries and graceful degradation, and decide which steps must stay deterministic. Role-based tool access and human approval sit in front of actions that move money or change an order. The course ends by serving the agent in a small Streamlit UI and reviewing the architecture.
+**Learn:** Reliability is a set of controls around the agent, plus evidence that they work. Dependency, model, reasoning, and safety failures need different controls. Retries are for transient errors. A circuit breaker stops a dead dependency from being called on every turn. Roles, an approval interrupt, and a deterministic refund workflow keep the model away from the payment. Streamlit is only the last step: one thread per browser session, in front of the agent you already tested.
 
-Lab 8 in the full workshop: Build and Demonstrate a Reliable Intelligent Agent.
+**Practice:** [Lab 8 — Build and Demonstrate a Reliable Intelligent Agent](../labs/lab_8/Lab%208%20Build%20and%20Demonstrate%20a%20Reliable%20Intelligent%20Agent.ipynb) (about 50 minutes)
 
-## How to know you learned the basics
+| Part | You do |
+| --- | --- |
+| 1 | Assemble care-agent with its tools, its memory, and a recorder of every call. |
+| 2 | Inject four failures: SwiftShip down, the model down, a runaway loop, and an unsafe refund. |
+| 3 | Add transient retries, a fallback model, a circuit breaker, and an honest degraded answer. |
+| 4 | Add call limits, role-based tools, a human approval interrupt, and a deterministic refund workflow. |
+| 5 | Score the scenarios, write the reliability report, walk the architecture checklist, and serve `care_app.py`. |
+
+**Checkpoint:** You can show a reviewer what happens when SwiftShip is down and who is allowed to approve a refund, using a trace from this lab rather than a promise in the prompt.
+
+Deck: [Session 8 Agent Reliability and Architecture Patterns.pdf](../Session%208%20Agent%20Reliability%20and%20Architecture%20Patterns.pdf)
+
+## How to know you finished the course
 
 You can explain, without opening a notebook:
 
 1. Why the model alone cannot see order `AC-1042`.
 2. Why a five-step agent costs more tokens than one chat reply.
 3. Why "answer in JSON" is weaker than a schema and a retry.
-4. What your code does between `Action` and `Observation`.
-5. When a script or RAG is the better design.
+4. What your code does between a tool call and the tool message that goes back to the model.
+5. When a script, a chain, a flow, or an agent is the better design.
+6. Why model-written SQL needs a read-only connection and an authorizer, not only a careful prompt.
+7. Where the current conversation is stored, and where a fact from an earlier case is stored.
+8. Which failures you retry, which ones open the circuit breaker, and which ones wait for a person.

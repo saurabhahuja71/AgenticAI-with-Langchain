@@ -14,6 +14,7 @@ __pycache__/
 nohup.out
 .venv/
 venv/
+care_app.py
 
 # Portable duplicates of the lab folders
 labs/*.zip
